@@ -26,9 +26,9 @@ Configuration of the logger is located at `backend/res/logging/logConfig.xml`. R
 ## Starting
 
 Starting the backend is simple. It supports three commands
-* `start` - Starts the default service which consists of several servers
+* `start` - Starts the default service which consists of several servers. Supports additional arguments:
   * List of paths to data files that should be considered. If not present all files in the directory set in the configuration file will be considered.
-* `reduce` - Reduces all input data such that the `start` command will run faster. Supports additional arguments
+* `reduce` - Reduces all input data such that the `start` command will run faster. Supports additional arguments:
   * List of paths to data files that should be reduced. If not present all files in the directory set in the configuration file will be reduced.
 * `clean` - Clears the database and all cached and serialized data
 
