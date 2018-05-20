@@ -25,17 +25,17 @@ The file contains the following key-value pairs:
 * Database:
   * `useExternalDb` - Boolean indicating whether an external database should be used or not. If not the backend falls back to an internal in-memory database.
   * `jdbcUrl` - The JDBC URL used to connect to the external database, if used. Must be adjusted if the database driver is exchanged
-  * `dbInfo` - Path to the file which contains information about the contents of the external database, if used (see [[Info Format]])
+  * `dbInfo` - Path to the file which contains information about the contents of the external database, if used (see [[Info-Format]])
   * `initDbScript` - Path to the `SQL` script which is executed when connecting to the database for the first time
   * `cleanDbScript` - Path to the `SQL` script which is executed when the database is to be cleared
 * Graph:
   * `useGraphCache` - Boolean indicating whether the backend use serialization for its graph or not. This can greatly reduce initialization time.
   * `graphCache`- Path to the serialized graph, if used
-  * `graphCacheInfo` - Path to the file which contains information about the contents of the graph cache, if used (see [[Info Format]])
+  * `graphCacheInfo` - Path to the file which contains information about the contents of the graph cache, if used (see [[Info-Format]])
 * Data:
   * `gtfsDirectory` - Path to the directory of `GTFS` files to include by the backend
   * `osmDirectory` - Path to the directory of `OSM` files to include by the backend
-  * `osmRoadFilter` - Road-filter to use for filtering relevant ways out of `OSM` files
+  * `osmRoadFilter` - Road-filter to use for filtering relevant ways out of `OSM` files (see [[Filter-Format]])
 * Server:
   * `nameSearchServerPort` - Port to use by the name search server
   * `routingServerPort` - Port to use by the routing server
