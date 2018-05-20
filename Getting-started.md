@@ -1,4 +1,9 @@
-# Getting started
+##### Table of Contents  
+* [Overview](#overview)
+* [Setup](#setup)
+* [Starting](#starting)
+
+# Overview
 
 For details on the API refer to [[REST APIs]]. Before being able to start the backend it must be compiled first, see [[Compiling]].
 
