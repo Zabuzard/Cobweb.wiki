@@ -12,6 +12,7 @@ The following sub-pages document the structure of the project and how to use it 
 * [[Backend]]
   * [[Getting started]]
   * [[Compiling]]
+  * [[Configuration]]
   * [[Info Format]]
   * [[Filter Format]]
 * [[Frontend]]
