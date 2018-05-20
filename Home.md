@@ -13,6 +13,6 @@ The following sub-pages document the structure of the project and how to use it 
   * [[Getting started]]
   * [[Compiling]]
   * [[Configuration]]
-  * [[Info Format]]
-  * [[Filter Format]]
+    * [[Info Format]]
+    * [[Filter Format]]
 * [[Frontend]]
