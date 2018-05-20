@@ -1,4 +1,4 @@
-# Configuration
+# Overview
 
 The configuration of the backend is located at `backend/res/config.ini` which is automatically created on start, filled with default values:
 
