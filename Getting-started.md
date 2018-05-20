@@ -1,6 +1,6 @@
 # Getting started
 
-For details on the API refer to [[REST APIs]]. Before being able to start the backend it must be compiled first, see [[Compiling]].
+For details on the API refer to [[REST-APIs]]. Before being able to start the backend it must be compiled first, see [[Compiling]].
 
 After configuring the backend it can easily be started. The details are described in the following.
 
