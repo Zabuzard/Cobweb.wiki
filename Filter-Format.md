@@ -1,3 +1,8 @@
+##### Table of Contents  
+* [Overview](#overview)
+* [Structure](#structure)
+* [Usage](#usage)
+
 # Overview
 
 The backend uses `.filter` files to optimize the initialization process.
