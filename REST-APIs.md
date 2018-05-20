@@ -47,7 +47,7 @@ Connection: close
 
 A request consists of:
 * `depTime` - Departure time to start journeys at, in milliseconds since epoch
-* `modes` - Allowed transportation modes, an array consisting of at least one number
+* `modes` - Allowed transportation modes, an array consisting of at least one number of
   * `0` - Car
   * `1` - Tram
   * `2` - Foot
@@ -92,7 +92,7 @@ A response consists of:
     * `geom` - List of coordinates belonging to this element, as array containing sub-arrays in the format described in the following. A path may contain multiple coordinates, a node only one.
       * `[x, y]` - Coordinate as array consisting of two floating number entries, `x` is the latitude and `y` the longitude
 
-It might look like:
+An example of a response with two journeys might look like:
 ```json
 {
   "time": 2023,
@@ -207,7 +207,7 @@ src/de/tischner/cobweb/routing/server/model/RoutingResponse.java
 
 # Search API
 
-The search API finds node by their name. The answer contains viable matches.
+The search API finds nodes by their name. The answer contains viable matches.
 
 A valid request must be send via `POST`, encoded in `UTF-8` and formatted in `JSON`. The response is encoded in `UTF-8` and formatted in `JSON` too. The requested HTTP resource must be `/namesearch`. An example would be
 
@@ -251,7 +251,7 @@ src/de/tischner/cobweb/searching/server/model/NameSearchRequest.java
 
 A response consists of:
 * `time` - Duration the computation of the query took, in milliseconds
-* `matches` - List of viable matches, sorted by relevance (most relevant first). As array, not containing more matches than specified in the request. If the list is empty no matches were found. A match is in the following format
+* `matches` - List of viable matches, sorted by relevance (most relevant first). As array, not containing more matches than specified in the request. If the list is empty no matches were found. A match has the following format
   * `id` - Unique OSM ID of the matched node
   * `name` - Full name of the matched node
 
