@@ -2,7 +2,7 @@
 
 Compiling the backend can either be done manually or by using [Apache Ant][1] and the given `build.xml`.
 
-## Ant
+# Ant
 
 To compile the backend using _Apache Ant_ execute the `build.xml`. Available targets are
 
@@ -23,7 +23,7 @@ The simplest is to just navigate to the `build.xml` and execute
 ant all
 ```
 
-## Dependencies
+# Dependencies
 
 Cobweb has several dependencies on external libraries. They are all included in the `backend/lib/` directory. For manual compilation all those libraries need to be on the _classpath_.
 
