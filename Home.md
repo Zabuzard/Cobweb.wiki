@@ -7,3 +7,11 @@ Cobweb is a multi-modal journey planner offering a server based REST API and a l
 * The backend provides two REST APIs, one for planning journeys and one for searching nodes by their name.
 
 The following sub-pages document the structure of the project and how to use it in detail.
+* [[Home]]
+* [[REST APIs]]
+* [[Backend]]
+  * [[Getting started]]
+  * [[Compiling]]
+  * [[Info Format]]
+  * [[Filter Format]]
+* [[Frontend]]
