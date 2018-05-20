@@ -1,3 +1,8 @@
+##### Table of Contents  
+* [Overview](#overview)
+* [Structure](#structure)
+* [Usage](#usage)
+
 # Overview
 
 The backend uses `.info` files to optimize the initialization process.
