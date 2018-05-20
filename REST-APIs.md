@@ -11,7 +11,7 @@ The corresponding code can be found in the package
 src/de/tischner/cobweb/routing/server/
 ```
 
-## Routing API
+# Routing API
 
 The routing API answers journey planning requests from a given source to a destination. The answer contains multiple viable journeys.
 
@@ -34,7 +34,7 @@ Access-Control-Allow-Origin: *
 Connection: close
 ```
 
-### Request
+## Request
 
 A request consists of:
 * `depTime` - Departure time to start journeys at, in milliseconds since epoch
@@ -61,7 +61,7 @@ The server parses requests directly into the class
 src/de/tischner/cobweb/routing/server/model/RoutingRequest.java
 ```
 
-### Response
+## Response
 
 A response consists of:
 * `time` - Duration the computation of the query took, in milliseconds
@@ -196,7 +196,7 @@ The server constructs the response directly out of the class
 src/de/tischner/cobweb/routing/server/model/RoutingResponse.java
 ```
 
-## Search API
+# Search API
 
 The search API finds node by their name. The answer contains viable matches.
 
@@ -219,7 +219,7 @@ Access-Control-Allow-Origin: *
 Connection: close
 ```
 
-### Request
+## Request
 
 A request consists of:
 * `amount` - Maximal amount of matches interested in, the response will not contain more matches
@@ -238,7 +238,7 @@ The server parses requests directly into the class
 src/de/tischner/cobweb/searching/server/model/NameSearchRequest.java
 ```
 
-### Response
+## Response
 
 A response consists of:
 * `time` - Duration the computation of the query took, in milliseconds
