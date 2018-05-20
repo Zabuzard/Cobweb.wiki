@@ -1,3 +1,8 @@
+##### Table of Contents  
+* [Overview](#overview)
+* [Structure](#structure)
+* [Notes](#notes)
+
 # Overview
 
 The configuration of the backend is located at `backend/res/config.ini` which is automatically created on start, filled with default values:
@@ -21,6 +26,8 @@ nameSearchServerMatchLimit=1000
 routingServerPort=845
 ```
 
+# Structure
+
 The file contains the following key-value pairs:
 * Database:
   * `useExternalDb` - Boolean indicating whether an external database should be used or not. If not the backend falls back to an internal in-memory database.
@@ -39,6 +46,8 @@ The file contains the following key-value pairs:
 * Server:
   * `nameSearchServerPort` - Port to use by the name search server
   * `routingServerPort` - Port to use by the routing server
+
+# Notes
 
 The template provided in the project is configured for Windows. If launching from a different OS the file should be deleted first. The backend will then create a new file with correct path separators on the first startup.
 
