@@ -19,6 +19,8 @@ A `.filter` file consists of key-value pairs and modifiers, one entry per line. 
 * `KEEP` - Following key-value pairs contain tags which an OSM way must contain at least one of in order to be kept
 * `DROP` - Following key-value pairs contain tags which are forbidden for an OSM way. If a way contains at least one of them, it is rejected.
 
+Modes can be changed at any time, arbitrary often.
+
 An example for a road filter might look like:
 
 ```ini
