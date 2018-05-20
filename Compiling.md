@@ -1,3 +1,8 @@
+##### Table of Contents  
+* [Overview](#overview)
+* [Ant](#ant)
+* [Dependencies](#dependencies)
+
 # Overview
 
 Compiling the backend can either be done manually or by using [Apache Ant][1] and the given `build.xml`.
