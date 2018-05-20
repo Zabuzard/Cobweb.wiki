@@ -1,0 +1,45 @@
+# Configuration
+
+The configuration of the backend is located at `backend/res/config.ini` which is automatically created on start, filled with default values:
+
+```ini
+#Configuration settings for Cobweb.
+#Sun May 20 14:48:42 CEST 2018
+useExternalDb=true
+jdbcUrl=jdbc\:sqlite\:res/cache/db/routing.db
+dbInfo=res\\cache\\db\\db.info
+initDbScript=res\\cache\\db\\scripts\\initDb.sql
+cleanDbScript=res\\cache\\db\\scripts\\cleanDb.sql
+useGraphCache=true
+graphCache=res\\cache\\graph\\graphCache.ser
+graphCacheInfo=res\\cache\\graph\\graphCache.info
+gtfsDirectory=res\\input\\gtfs
+osmDirectory=res\\input\\osm
+osmRoadFilter=res\\filter\\osm\\road.filter
+nameSearchServerPort=846
+nameSearchServerMatchLimit=1000
+routingServerPort=845
+```
+
+The file contains the following key-value pairs:
+* Database:
+  * `useExternalDb` - Boolean indicating whether an external database should be used or not. If not the backend falls back to an internal in-memory database.
+  * `jdbcUrl` - The JDBC URL used to connect to the external database, if used. Must be adjusted if the database driver is exchanged
+  * `dbInfo` - Path to the file which contains information about the contents of the external database, if used
+  * `initDbScript` - Path to the `SQL` script which is executed when connecting to the database for the first time
+  * `cleanDbScript` - Path to the `SQL` script which is executed when the database is to be cleared
+* Graph:
+  * `useGraphCache` - Boolean indicating whether the backend use serialization for its graph or not. This can greatly reduce initialization time.
+  * `graphCache`- Path to the serialized graph, if used
+  * `graphCacheInfo` - Path to the file which contains information about the contents of the graph cache, if used
+* Data:
+  * `gtfsDirectory` - Path to the directory of `GTFS` files to include by the backend
+  * `osmDirectory` - Path to the directory of `OSM` files to include by the backend
+  * `osmRoadFilter` - Road-filter to use for filtering relevant ways out of `OSM` files
+* Server:
+  * `nameSearchServerPort` - Port to use by the name search server
+  * `routingServerPort` - Port to use by the routing server
+
+The template provided in the project is configured for Windows. If launching from a different OS the file should be deleted first. The backend will then create a new file with correct path separators on the first startup.
+
+Depending on the used database driver the `jdbcUrl` must be adjusted, refer to the documentation of the corresponding driver.
