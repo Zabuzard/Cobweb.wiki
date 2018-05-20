@@ -12,7 +12,7 @@ Compiling the backend can either be done manually or by using [Apache Ant][1] an
 To compile the backend using _Apache Ant_ execute the `build.xml`. Available targets are
 
 * `compile` - Compiles all `.java` files in the `src` and `test` directory into `.class` files and stores them in a `bin` directory
-* `test` - Runs all files with a prefix of `Test.java` in the `test` directory using _JUnit_
+* `test` - Runs all files with a suffix of `Test.java` in the `test` directory using _JUnit_
 * `checkstyle` - Checks the style of all `.java` files in the `src` and `test` directory using _Checkstyle_
 * `doc` - Generates _javadoc_ for all classes in the `src` directory and stores it in a `doc` directory
 * `jar` - Generates several `.jar` files
