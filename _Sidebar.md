@@ -1,9 +1,12 @@
 * [[Home]]
 * [[REST APIs]]
-* [[Backend]]
-  * [[Getting started]]
+* Backend
+  * [[Getting started|Backend: Getting started]]
   * [[Compiling]]
   * [[Configuration]]
     * [[Info Format]]
     * [[Filter Format]]
-* [[Frontend]]
+  * [[Implementation|Backend: Implementation]]
+* Frontend
+  * [[Getting started|Frontend: Getting started]]
+  * [[Implementation|Frontend: Implementation]]
