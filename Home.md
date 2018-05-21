@@ -1,4 +1,4 @@
-<p align="center"><img src="http://file1.hpage.com/005000/36/bilder/cobweb_logo.png#" alt="logo"></img></p>
+<p align="center"><img src="http://file1.hpage.com/005000/36/bilder/cobweb_logo.png" alt="logo"></img></p>
 
 # Overview
 Cobweb is a multi-modal journey planner offering a server based REST API and a light frontend.
