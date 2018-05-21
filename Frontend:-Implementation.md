@@ -1,6 +1,6 @@
 ##### Table of Contents  
 * [Overview](#overview)
-* [Layout](#layout)
+* [Dependencies](#dependencies)
 * [Control flow](#control-flow)
 
 # Overview
@@ -23,24 +23,6 @@ The frontend is organized in the following way:
   * `handler.js` - Methods that are used as callbacks for certain UI actions
   * `parser.js` - Methods that parse information out of the site
   * `util.js` - Utility methods
-
-# Layout
-
-![Site Layout](http://file1.hpage.com/005000/36/bilder/site_layout.png#)
-
-The site layout is as follows:
-* `driv.fullWrapper`
-  * `div#sideContainer`
-    * `div#logoPanel`
-    * `div#requestPanel`
-      * `input#from`
-      * `input#to`
-      * `input#departureDate`
-      * `input#departureTime`
-      * `div#transportationModePane`
-      * `div#planRoutePane`
-    * `div#miscInfoPanel`
-  * `div#mapContainer`
 
 # Dependencies
 
