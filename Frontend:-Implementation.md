@@ -27,7 +27,7 @@ The frontend is organized in the following way:
 
 # Layout
 
-![Site Layout](http://file1.hpage.com/005000/36/bilder/site_layout.png#)
+![Site Layout](https://i.imgur.com/OY2szDK.png)
 
 The site layout is as follows:
 * `driv.fullWrapper`
