@@ -62,18 +62,18 @@ The backend is organized in the following way:
 # Algorithms
 
 For answering routing requests the application offers the following algorithms:
-* _metrics_
+* **_metrics_**
   * `AsTheCrowFliesMetric` - As-the-crow-flies metric for `ISpatial` objects, see [As the crow flies](https://en.wikipedia.org/wiki/As_the_crow_flies)
-  * _landmark_
+  * **_landmark_**
     * `LandmarkMetric` - Approximates distance by comparing shortest paths from objects to landmarks, see [Computing the shortest path: A search meets graph theory](https://dl.acm.org/citation.cfm?doid=1070432.1070455)
     * `GreedyFarthestLandmarks` - Landmark provider which greedily selects landmarks that are farthest away from each other
     * `RandomLandmarks` - Landmark provider which selects landmarks randomly
-* _scc_
-  * _tarjan_
+* **_scc_**
+  * **_tarjan_**
     * `TarjanRecursive` - Recursive implementation of Tarjan's algorithm for computing SCCs, see [Tarjan's strongly connected components algorithm](https://en.wikipedia.org/wiki/Tarjan%27s_strongly_connected_components_algorithm)
     * `TarjanIterative` - Iterative implementation of Tarjan's algorithm for computing SCCs
-* _shortestpath_
-  * _dijkstra_
+* **_shortestpath_**
+  * **_dijkstra_**
     * `Dijkstra` - Implementation of Dijkstra's algorithm for computing shortest paths, see [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm)
     * `A-Star` - Implementation of the A-Star algorithm, a variant of Dijkstra's algorithm which uses a heuristic for approximation, see [A* search algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm)
 
