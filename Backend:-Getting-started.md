@@ -9,7 +9,7 @@ For details on the API refer to [[REST APIs]]. Before being able to start the ba
 
 After configuring the backend it can easily be started. The details are described in the following.
 
-## Setup
+# Setup
 
 For setting up the backend the `backend/res/` directory acts as entry point.
 
@@ -23,7 +23,7 @@ The backend supports various compression formats. However, parsing from uncompre
 
 Configuration of the logger is located at `backend/res/logging/logConfig.xml`. Refer to [documentation][1] of Logback. It must be adjusted if the logger driver is exchanged.
 
-## Starting
+# Starting
 
 Starting the backend is simple. It supports three commands
 * `start` - Starts the default service which consists of several servers. Supports additional arguments:
