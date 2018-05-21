@@ -1,4 +1,4 @@
-<p align="center"><img src="http://file1.hpage.com/005000/36/bilder/cobweb_logo.png#" alt="logo"></img></p>
+<p align="center"><img src="https://i.imgur.com/LLnLBHe.png" alt="Logo"></img></p>
 
 # Overview
 Cobweb is a multi-modal journey planner offering a server based REST API and a light frontend.
@@ -9,10 +9,13 @@ Cobweb is a multi-modal journey planner offering a server based REST API and a l
 The following sub-pages document the structure of the project and how to use it in detail.
 * [[Home]]
 * [[REST APIs]]
-* [[Backend]]
-  * [[Getting started]]
+* Backend
+  * [[Getting started|Backend: Getting started]]
   * [[Compiling]]
   * [[Configuration]]
     * [[Info Format]]
     * [[Filter Format]]
-* [[Frontend]]
+  * [[Implementation|Backend: Implementation]]
+* Frontend
+  * [[Getting started|Frontend: Getting started]]
+  * [[Implementation|Frontend: Implementation]]
