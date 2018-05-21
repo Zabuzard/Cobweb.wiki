@@ -1,10 +1,15 @@
+##### Table of Contents  
+* [Overview](#overview)
+* [Setup](#setup)
+* [Usage](#usage)
+
 # Overview
 
 For details on the API refer to [[REST APIs]]. Before being able to use the frontend the backend must be started first, see [[Backend: Getting started]].
 
 After configuring the frontend it can be used easily. The details are described in the following.
 
-## Setup
+# Setup
 
 For setting up the frontend the `main.js` file acts as entry point.
 
@@ -37,7 +42,7 @@ The variable `matchLimit` controls how many name matches are requested and shown
 var matchLimit = 5;
 ```
 
-## Usage
+# Usage
 
 Usage is simple and straightforward. Open the `index.html` file in a browser. On the left the side it provides a panel for entering route requests. The map with the computed routes are displayed on the right.
 
