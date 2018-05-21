@@ -1,3 +1,14 @@
+##### Table of Contents  
+* [Overview](#overview)
+* [Algorithms](#algorithms)
+* [Control flow](#control-flow)
+  * [Initialization](#initialization)
+  * [Start](#start)
+  * [Shutdown](#shutdown)
+  * [Parsing](#parsing)
+    * [OSM](#osm)
+  * [Server](#server)
+
 # Overview
 
 The backend is organized in the following way:
@@ -96,6 +107,12 @@ After initialization has finished the `main` method calls `Application#start` wh
 
 When the server are started they create a new thread which listens on the configured port for requests. The APIs are now ready for usage and will answer requests.
 
+## Shutdown
+
+Shutting down the API is done using `Application#shutdown()`. It passes the shutdown request to all modules of the application. In particular, it calls `shutdown()` on both server.
+
+The `Main#main` method registers `Application#shutdown()` as shutdown-hook to the JVM. Thus, destroying the JVM (for example by passing [`Control-C`](https://en.wikipedia.org/wiki/Control-C)) will correctly trigger the `shutdown()` method.
+
 ## Parsing
 
 The class `DataParser` is responsible for determining the data-sets to parse. Handler can be registered to it and it will then forward parsed entities to them.
@@ -115,9 +132,3 @@ The routing and name search server are structured fairly simple. When calling `s
 For this purpose a `ClientHandler` is used. It parses the HTTP request and does the HTTP communication and general request validation. If a JSON request is valid it parses it into the corresponding request POJO (`RoutingRequest` or `NameSearchRequest`). Then a `RequestHandler` is created and `handleRequest` is called on it.
 
 The `RequestHandler` computes the response, for example by using shortest path or search algorithms. It builds the response POJO (`RoutingResponse` or `NameSearchResponse`) and sends it to the client.
-
-## Shutdown
-
-Shutting down the API is done using `Application#shutdown()`. It passes the shutdown request to all modules of the application. In particular, it calls `shutdown()` on both server.
-
-The `Main#main` method registers `Application#shutdown()` as shutdown-hook to the JVM. Thus, destroying the JVM (for example by passing [`Control-C`](https://en.wikipedia.org/wiki/Control-C)) will correctly trigger the `shutdown()` method.
