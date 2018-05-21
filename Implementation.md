@@ -1,3 +1,8 @@
+##### Table of Contents  
+* [Overview](#overview)
+* [Layout](#layout)
+* [Control flow](#control-flow)
+
 # Overview
 
 The frontend is organized in the following way:
