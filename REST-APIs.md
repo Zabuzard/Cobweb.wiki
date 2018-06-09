@@ -74,6 +74,7 @@ src/de/tischner/cobweb/routing/server/model/RoutingRequest.java
 
 A response consists of:
 * `time` - Duration the computation of the query took, in milliseconds
+* `compTime` - Duration computation of the answer to the query took, in milliseconds
 * `from` - Source node, as OSM ID (as contained in the request)
 * `to` - Destination node, as OSM ID (as contained in the request)
 * `journeys` - Computed viable journeys from the given source to destination, an array consisting of multiple journeys in the format described in the following. If the array is empty the destination is not reachable from the source.
@@ -96,6 +97,7 @@ An example of a response with two journeys might look like:
 ```json
 {
   "time": 2023,
+  "compTime": 104,
   "from": 5843453,
   "to": 3445345,
   "journeys": [
