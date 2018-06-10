@@ -21,6 +21,7 @@ graphCacheInfo=res\\cache\\graph\\graphCache.info
 gtfsDirectory=res\\input\\gtfs
 osmDirectory=res\\input\\osm
 osmRoadFilter=res\\filter\\osm\\road.filter
+nearestSearchServerPort=847
 nameSearchServerPort=846
 nameSearchServerMatchLimit=1000
 routingServerPort=845
@@ -44,6 +45,7 @@ The file contains the following key-value pairs:
   * `osmDirectory` - Path to the directory of `OSM` files to include by the backend
   * `osmRoadFilter` - Road-filter to use for filtering relevant ways out of `OSM` files (see [[Filter Format]])
 * Server:
+  * `nearestSearchServerPort` - Port to use by the nearest search server
   * `nameSearchServerPort` - Port to use by the name search server
   * `routingServerPort` - Port to use by the routing server
 
