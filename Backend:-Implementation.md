@@ -31,6 +31,8 @@ The backend is organized in the following way:
   * **_osm_**
     * `OsmParser` - Parses OSM files into entities
     * `OsmReducer` - Reduces OSM files using a filter, is used by the `reduce` command line argument
+  * **_gtfs_**
+    * `GtfsParser` - Parses GTFS files into entities
 * **_routing_** - Answering routing queries, computation of shortest paths
   * **_algorithms_** - Algorithms used for answering routing queries
   * **_model_**
@@ -41,7 +43,10 @@ The backend is organized in the following way:
   * **_parsing_**
     * **_osm_**
       * `OsmRoadBuilder` - Creates instances of `RoadNode` and `RoadEdge` out of OSM entities
-      * `OsmRoadHandler` - Filles the graph with OSM data
+      * `OsmRoadHandler` - Fills the graph with OSM data
+    * **_gtfs_**
+      * `GtfsConnectionBuilder` - Creates instances of `TransitNode` and `TransitEdge` out of GTFS entities
+      * `GtfsRealisticTimeExpandedHandler` - Fills the graph with GTFS data
   * **_server_**
     * `RoutingServer` - Server which offers the REST API for answering routing requests
     * **_model_**
