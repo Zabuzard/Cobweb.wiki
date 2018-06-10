@@ -3,7 +3,10 @@
 * [Routing API](#routing-api)
   * [Request](#request)
   * [Response](#response)
-* [Search API](#search-api)
+* [Name Search API](#name-search-api)
+  * [Request](#request-1)
+  * [Response](#response-1)
+* [Nearest Search API](#nearest-search-api)
   * [Request](#request-1)
   * [Response](#response-1)
 
@@ -207,9 +210,9 @@ The server constructs the response directly out of the class
 src/de/tischner/cobweb/routing/server/model/RoutingResponse.java
 ```
 
-# Search API
+# Name Search API
 
-The search API finds nodes by their name. The answer contains viable matches.
+The name search API finds nodes by their name. The answer contains viable matches.
 
 A valid request must be send via `POST`, encoded in `UTF-8` and formatted in `JSON`. The response is encoded in `UTF-8` and formatted in `JSON` too. The requested HTTP resource must be `/namesearch`. An example would be
 
@@ -281,4 +284,70 @@ It might look like:
 The server constructs the response directly out of the class
 ```
 src/de/tischner/cobweb/searching/server/model/NameSearchResponse.java
+```
+
+
+# Nearest Search API
+
+The nearest search API finds nodes nearest to a given location. The answer contains the nearest node.
+
+A valid request must be send via `POST`, encoded in `UTF-8` and formatted in `JSON`. The response is encoded in `UTF-8` and formatted in `JSON` too. The requested HTTP resource must be `/nearestsearch`. An example would be
+
+```http
+POST /nearestsearch HTTP/1.0
+Content-Length: 24
+Content-Type: application/json; charset=utf-8
+Connection: keep-alive
+```
+
+with a response of
+
+```http
+HTTP/1.0 200 OK
+Content-Length: 218
+Content-Type: application/json; charset=utf-8
+Access-Control-Allow-Origin: *
+Connection: close
+```
+
+## Request
+
+A request consists of:
+* `latitude` - Latitude to search the nearest node for
+* `longitude` - Longitude to search the nearest node for
+
+It might look like:
+```json
+{
+  "latitude": 48.011157,
+  "longitude": 7.837142
+}
+```
+
+The server parses requests directly into the class
+```
+src/de/tischner/cobweb/searching/server/model/NearestSearchRequest.java
+```
+
+## Response
+
+A response consists of:
+* `time` - Duration the computation of the query took, in milliseconds
+* `id` - Inique ID of the OSM node which is nearest to the requested location or `-1` to indicate that there is no nearest node
+* `latitude` - Latitude coordinate of the matched OSM node, to be ignored if `id` was `-1`
+* `longitude` - Longitude coordinate of the matched OSM node, to be ignored if `id` was `-1`
+
+It might look like:
+```json
+{
+   "time": 1,
+   "id": 456416,
+   "latitude": 48.011157,
+   "longitude": 7.837142
+}
+```
+
+The server constructs the response directly out of the class
+```
+src/de/tischner/cobweb/searching/server/model/NearestSearchResponse.java
 ```
