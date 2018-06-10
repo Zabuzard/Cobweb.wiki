@@ -7,6 +7,7 @@
   * [Shutdown](#shutdown)
   * [Parsing](#parsing)
     * [OSM](#osm)
+    * [GTFS](#gtfs)
   * [Server](#server)
 
 # Overview
