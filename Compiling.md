@@ -42,6 +42,7 @@ The directory is organized in the following way
   * `lexiSearch` - [LexiSearch][6] (_1.0_) for answering fuzzy prefix searches
   * `logback` - [SLF4J][7] (_1.7.25_) for logging and [LogBack][8] (_1.2.3_) as logger driver, can be exchanged by a different logger driver
   * `osm4j` - [osm4j-core][9] (_0.1.0_) and [osm4j-xml][10] (_0.1.1_) for handling `OSM` files
+  * `onebusaway-gtfs` - [onebusaway-gtfs][11] (_1.3.4_) for handling `GTFS` files
 * `test` - Libraries needed to compile the _test_-files
   * `junit` - [JUnit](https://junit.org/) (_4.12_) and [Hamcrest](http://hamcrest.org/JavaHamcrest/) (_1.3_) which are used by _test_-files and the `test` target of the `build.xml`
 * `misc` - Libraries needed for additional tasks
@@ -57,3 +58,4 @@ The directory is organized in the following way
 [8]: https://logback.qos.ch/
 [9]: https://github.com/topobyte/osm4j-core
 [10]: https://github.com/topobyte/osm4j-xml
+[11]: http://developer.onebusaway.org/modules/onebusaway-gtfs-modules/current/index.html
