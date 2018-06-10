@@ -51,6 +51,7 @@ The site has dependencies on the following libraries:
 * `jquery-deparam.js` - To handle site hashes, see [jquery-deparam](https://github.com/AceMetrix/jquery-deparam)
 * `jquery.timepicker.min.js` - Interface for selecting times, see [jQuery Timepicker](http://timepicker.co/)
 * `leaflet.js` - To display the map, see [Leaflet](https://leafletjs.com/)
+* `leaflet.contextmenu.min.js` - Provides a right-click context-menu for the map, see [Leaflet.contextmenu](https://github.com/aratcliffe/Leaflet.contextmenu)
 
 # Control flow
 
@@ -60,4 +61,6 @@ The methods `planRouteHandler()` and `planRouteFromHashHandler()` trigger a rout
 
 Analogously `nameSearchHandler()` triggers a name search request, it is tied to the auto-complete dropdown-box.
 
-Functions `sendRouteRequestToServer(request)` and `sendNameSearchRequestToServer(request, inputId)` do the actual communication with the REST API. The response is forwarded to `handleRouteServerResponse(response)` and `handleNameSearchServerResponse(response, inputId)`.
+Likewise `fromHereHandler(e)` and `toHereHandler(e)` trigger a nearest search request, they are tied to the right-click context-menu of the map.
+
+Functions `sendRouteRequestToServer(request)`, `sendNameSearchRequestToServer(request, inputId)` and `sendNearestSearchRequestToServer(request, inputId)` do the actual communication with the REST API. The response is forwarded to `handleRouteServerResponse(response)`, `handleNameSearchServerResponse(response, inputId)` and `handleNearestSearchServerResponse(response, inputId)`.
