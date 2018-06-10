@@ -12,15 +12,18 @@
 
 # Overview
 
-The backend provides two REST APIs for:
+The backend provides three REST APIs for:
 * Planning journeys _from A to B_
 * Searching nodes by their name
+* Searching nearest nodes given a location
 
-Both APIs accept and handle `POST` and `OPTIONS` requests.
+All APIs accept and handle `POST` and `OPTIONS` requests.
 
-The corresponding code can be found in the package
+The corresponding code can be found in packages
 ```
 src/de/tischner/cobweb/routing/server/
+src/de/tischner/cobweb/searching/name/server/
+src/de/tischner/cobweb/searching/nearest/server/
 ```
 
 # Routing API
