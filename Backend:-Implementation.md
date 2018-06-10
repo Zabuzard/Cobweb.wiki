@@ -47,13 +47,20 @@ The backend is organized in the following way:
       * `RoutingRequest` - POJO representing the request, directly constructed out of the JSON request
       * `RoutingResponse` - POJO representing the response, directly parsed into a JSON response
 * **_searching_** - Answering search queries, computation of inverted indices and search algorithms
-  * **_model_**
-    * `NodeNameSet` - Data-structure to query name searches on
-  * **_server_**
-    * `NameSearchServer` - Server which offers the REST API for answering name search requests
+  * **_name_**
     * **_model_**
-      * `NameSearchRequest` - POJO representing the request, directly constructed out of the JSON request
-      * `NameSearchResponse` - POJO representing the response, directly parsed into a JSON response
+      * `NodeNameSet` - Data-structure to query name searches on
+    * **_server_**
+      * `NameSearchServer` - Server which offers the REST API for answering name search requests
+      * **_model_**
+        * `NameSearchRequest` - POJO representing the request, directly constructed out of the JSON request
+        * `NameSearchResponse` - POJO representing the response, directly parsed into a JSON response
+  * **_nearest_**
+    * **_server_**
+      * `NearestSearchServer` - Server which offers the REST API for answering nearest search requests
+      * **_model_**
+        * `NearestSearchRequest` - POJO representing the request, directly constructed out of the JSON request
+        * `NearestSearchResponse` - POJO representing the response, directly parsed into a JSON response
 * **_util_** - Utility methods not necessarily related to the application itself
   * `CleanUtil` - Cleans the database, caches and serialized data, used by the `clean` command line argument
   * **_http_** - Low level HTTP communication
@@ -72,6 +79,8 @@ For answering routing requests the application offers the following algorithms:
   * **_tarjan_**
     * `TarjanRecursive` - Recursive implementation of Tarjan's algorithm for computing SCCs, see [Tarjan's strongly connected components algorithm](https://en.wikipedia.org/wiki/Tarjan%27s_strongly_connected_components_algorithm)
     * `TarjanIterative` - Iterative implementation of Tarjan's algorithm for computing SCCs
+* **_nearestneighbor_**
+  * `CoverTree` - Implementation of a Cover-Tree for computing nearest neighbor nodes, see [Cover tree](https://en.wikipedia.org/wiki/Cover_tree)
 * **_shortestpath_**
   * **_dijkstra_**
     * `Dijkstra` - Implementation of Dijkstra's algorithm for computing shortest paths, see [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm)
@@ -96,7 +105,7 @@ Then a `DataParser` is created and handler like `OsmDatabaseHandler` and `OsmRoa
 
 The graph and database are now ready to go. If desired, according to the configuration, the graph is serialized to speedup future calls.
 
-Now the routing and name search server are initialized using `initializeRouting()` and `initializeNameSearch()`. This includes initialization of algorithms and data-structures. In particular, it includes pre-computation for routing queries which may take a while depending on the graph size.
+Now the routing, name and nearest search server are initialized using `initializeRouting()`, `initializeNameSearch()` and `initializeNearestSearch()`. This includes initialization of algorithms and data-structures. In particular, it includes pre-computation for routing queries which may take a while depending on the graph size.
 
 ## Start
 
@@ -125,10 +134,16 @@ The `OsmDatabaseHandler` collects all nodes, ways and relations and forwards the
 
 The `OsmRoadHandler` collects only ways. Therefore, it uses a filter to only collect relevant ways. From the remaining ways it collects all included nodes and adds them and the corresponding edges to the graph. However, at this point the handler does not know spatial data of nodes. Therefore, the handler queues in requests to the database which are then later executed in order to fill spatial data for all nodes. As the graph does not use OSM IDs for nodes, the handler pushes the mapping of the internal to OSM IDs to the database.
 
+### GTFS
+
+The `DataParser` uses the class `GtfsParser` for parsing GTFS files. It parses data directly into GTFS entities and forwards them to the handler.
+
+The `GtfsRealisticTimeExpandedHandler` collects entities and constructs a *realistic time expanded graph* out of them.
+
 ## Server
 
-The routing and name search server are structured fairly simple. When calling `start()` they create a new thread which listens on the configured port for requests. For client handling they use a `ExecutorService` which offers a cached thread pool. Thus, every request is executed in an independent thread.
+The routing, name and nearest search server are structured fairly simple. When calling `start()` they create a new thread which listens on the configured port for requests. For client handling they use a `ExecutorService` which offers a cached thread pool. Thus, every request is executed in an independent thread.
 
-For this purpose a `ClientHandler` is used. It parses the HTTP request and does the HTTP communication and general request validation. If a JSON request is valid it parses it into the corresponding request POJO (`RoutingRequest` or `NameSearchRequest`). Then a `RequestHandler` is created and `handleRequest` is called on it.
+For this purpose a `ClientHandler` is used. It parses the HTTP request and does the HTTP communication and general request validation. If a JSON request is valid it parses it into the corresponding request POJO (`RoutingRequest`, `NameSearchRequest` or `NearestSearchRequest`). Then a `RequestHandler` is created and `handleRequest` is called on it.
 
-The `RequestHandler` computes the response, for example by using shortest path or search algorithms. It builds the response POJO (`RoutingResponse` or `NameSearchResponse`) and sends it to the client.
+The `RequestHandler` computes the response, for example by using shortest path or search algorithms. It builds the response POJO (`RoutingResponse`, `NameSearchResponse` or `NearestSearchResponse`) and sends it to the client.
