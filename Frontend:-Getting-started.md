@@ -13,11 +13,12 @@ After configuring the frontend it can be used easily. The details are described 
 
 For setting up the frontend the `main.js` file acts as entry point.
 
-It contains various global variables which must be configured properly. This includes the URL to the routing and name search REST API, i.e. the backend. This could look like
+It contains various global variables which must be configured properly. This includes the URL to the routing, name search and nearest search REST API, i.e. the backend. This could look like
 
 ```js
 var routeRequestServer = 'http://localhost:845/route';
 var nameSearchRequestServer = 'http://localhost:846/namesearch';
+var nearestSearchRequestServer = 'http://localhost:847/nearestsearch';
 ```
 
 For displaying results on a map the frontend uses [Leaflet](https://leafletjs.com/) with map-data provided by [Mapbox](https://www.mapbox.com/). If desired a different map-data provider can be used (see [Leaflet#TileLayer](https://leafletjs.com/reference-1.3.0.html#tilelayer)). For Mapbox an API access-token is needed. This may look like:
@@ -51,3 +52,5 @@ If the backend is not ready or can not be reached at the configured URL a popup 
 Otherwise it's as simple as entering the source and destination together with a departure date and time. Then select at least one transportation mode and hit the `Plan route` button. The results are shown on the map and automatically zoomed into. A response may look like:
 
 ![Frontend Example](https://i.imgur.com/pRVkUds.png)
+
+The frontend also supports that source and destination are set by right clicking the map.
