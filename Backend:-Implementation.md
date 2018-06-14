@@ -90,7 +90,11 @@ For answering routing requests the application offers the following algorithms:
 * **_shortestpath_**
   * **_dijkstra_**
     * `Dijkstra` - Implementation of Dijkstra's algorithm for computing shortest paths, see [Dijkstra's algorithm](https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm)
-    * `A-Star` - Implementation of the A-Star algorithm, a variant of Dijkstra's algorithm which uses a heuristic for approximation, see [A* search algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm)
+    * **_modules_**
+      * `ModuleDijkstra` - Subclass of `Dijkstra` which allows modification of the algorithm by using various modules
+      * `A-StarModule` - Implementation of the A-Star algorithm as module, a variant of Dijkstra's algorithm which uses a heuristic for approximation, see [A* search algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm)
+      * `TransitModule` - A module which respects time information for `LinkGraph`s linking road to transit nodes
+      * `MultiModalModule` - A module which respects transportation mode restrictions when traveling along edges
 
 For answering name search requests the application uses the [LexiSearch API](https://github.com/ZabuzaW/LexiSearch). The main involved classes are:
 * `QGramProvider` - Splits a word into n-grams, see [n-gram](https://en.wikipedia.org/wiki/N-gram)
