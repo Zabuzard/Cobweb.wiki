@@ -11,7 +11,7 @@ After configuring the frontend it can be used easily. The details are described 
 
 # Setup
 
-For setting up the frontend the `main.js` file acts as entry point.
+For setting up the frontend the `config.js` file acts as entry point.
 
 It contains various global variables which must be configured properly. This includes the URL to the routing, name search and nearest search REST API, i.e. the backend. This could look like
 
