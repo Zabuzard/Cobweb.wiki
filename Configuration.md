@@ -15,6 +15,7 @@ jdbcUrl=jdbc\:sqlite\:res/cache/db/routing.db
 dbInfo=res\\cache\\db\\db.info
 initDbScript=res\\cache\\db\\scripts\\initDb.sql
 cleanDbScript=res\\cache\\db\\scripts\\cleanDb.sql
+routingModelMode=GRAPH_WITH_TIMETABLE
 useGraphCache=true
 graphCache=res\\cache\\graph\\graphCache.ser
 graphCacheInfo=res\\cache\\graph\\graphCache.info
@@ -36,7 +37,10 @@ The file contains the following key-value pairs:
   * `dbInfo` - Path to the file which contains information about the contents of the external database, if used (see [[Info Format]])
   * `initDbScript` - Path to the `SQL` script which is executed when connecting to the database for the first time
   * `cleanDbScript` - Path to the `SQL` script which is executed when the database is to be cleared
-* Graph:
+* Model:
+  * `routingModelMode` - The mode to use for the routing model, determines models and algorithms. One of the following:
+    * `GRAPH_WITH_TIMETABLE` - Usage of a road graph together with a timetable for transit data. Using a graph-based algorithm for the road network and a timetable-based algorithm for the transit network.
+    * `LINK_GRAPH` - Usage of a combined graph that links a road and transit graph together. Using a graph-based algorithm for the whole network at once.
   * `useGraphCache` - Boolean indicating whether the backend use serialization for its graph or not. This can greatly reduce initialization time.
   * `graphCache`- Path to the serialized graph, if used
   * `graphCacheInfo` - Path to the file which contains information about the contents of the graph cache, if used (see [[Info Format]])
