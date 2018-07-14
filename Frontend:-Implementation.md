@@ -20,6 +20,7 @@ The frontend is organized in the following way:
     * `theme.css` - The default theme, the user may exchanged it by custom themes
 * _scripts_
   * _libs_ - External scripts
+  * `config.js` - Configuration of all site functionality
   * `main.js` - Main handling of all site functionality, as well as communication with REST API server
   * `handler.js` - Methods that are used as callbacks for certain UI actions
   * `parser.js` - Methods that parse information out of the site
