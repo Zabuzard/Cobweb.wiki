@@ -10,7 +10,7 @@ The backend uses `.filter` files to optimize the initialization process.
 Their location can be configured, see [[Configuration]].
 
 Usages include:
-* Graph construction - Filter the OSM entities to include in the graph
+* Model construction - Filter the OSM entities to include in the model
 * Reduce command - Filter the OSM entities to include in the reduced file
 
 # Structure
@@ -66,4 +66,4 @@ building=train_station
 
 OSM files usually contain a lot of data which is not relevant for routing. The filter is used to find only relevant entities.
 
-Therefore, a filter lists tags which an OSM way must contain at least one of and tags which are forbidden. Nodes are filtered based on the ways. The graph only contains nodes which are referenced by the filtered ways.
+Therefore, a filter lists tags which an OSM way must contain at least one of and tags which are forbidden. Nodes are filtered based on the ways. The model only contains nodes which are referenced by the filtered ways.
