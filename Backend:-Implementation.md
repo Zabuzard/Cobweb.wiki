@@ -37,16 +37,19 @@ The backend is organized in the following way:
   * **_algorithms_** - Algorithms used for answering routing queries
   * **_model_**
     * **_graph_**
-      * `IGraph` - Model of the graph, main user is `RoadGraph`
-      * `INode` - Model of nodes, main user is `RoadNode`
-      * `IEdge` - Model of egdes, main user is `RoadEdge`
+      * `IGraph` - Model of the graph, implementations like `RoadGraph`, `TransitGraph`, `LinkGraph`
+      * `INode` - Model of nodes, implementations like `RoadNode`, `TransitNode`
+      * `IEdge` - Model of egdes, implementations like `RoadEdge`, `TransitEdge`, `LinkEdge`
+    * **_timetable_**
+      * `Timetable` - Specialized model for representing transit data. Consisting of stops, trips, connections and footpaths
   * **_parsing_**
     * **_osm_**
       * `OsmRoadBuilder` - Creates instances of `RoadNode` and `RoadEdge` out of OSM entities
-      * `OsmRoadHandler` - Fills the graph with OSM data
+      * `OsmRoadHandler` - Fills a road graph with OSM data
     * **_gtfs_**
       * `GtfsConnectionBuilder` - Creates instances of `TransitNode` and `TransitEdge` out of GTFS entities
-      * `GtfsRealisticTimeExpandedHandler` - Fills the graph with GTFS data
+      * `GtfsRealisticTimeExpandedHandler` - Fills a transit graph with GTFS data for a realistic time expanded model
+      * `GtfsTimetableHandler` - Fills a timetable transit model with GTFS data
   * **_server_**
     * `RoutingServer` - Server which offers the REST API for answering routing requests
     * **_model_**
@@ -95,6 +98,8 @@ For answering routing requests the application offers the following algorithms:
       * `A-StarModule` - Implementation of the A-Star algorithm as module, a variant of Dijkstra's algorithm which uses a heuristic for approximation, see [A* search algorithm](https://en.wikipedia.org/wiki/A*_search_algorithm)
       * `TransitModule` - A module which respects time information for `LinkGraph`s linking road to transit nodes
       * `MultiModalModule` - A module which respects transportation mode restrictions when traveling along edges
+  * **_connectionscan_**
+    * `ConnectionScan` - Implementation of the Connection Scan algorithm for computing shortest paths on timetable data, see [arxiv.org/abs/1703.05997](https://arxiv.org/abs/1703.05997)
 
 For answering name search requests the application uses the [LexiSearch API](https://github.com/ZabuzaW/LexiSearch). The main involved classes are:
 * `QGramProvider` - Splits a word into n-grams, see [n-gram](https://en.wikipedia.org/wiki/N-gram)
@@ -111,11 +116,11 @@ The method `Application#initialize()` configures the logger and loads configurat
 
 It creates a database, either `ExternalDatabase` or `MemoryDatabase`, depending on the configuration. Then a graph instance is created, either an empty one or it is deserialized from a cache, depending on the configuration.
 
-Then a `DataParser` is created and handler like `OsmDatabaseHandler` and `OsmRoadHandler` are created and registered to the parser. The parser runs and parses all data-sets. Entities are forwarded to the handler which fill the database and the graph with the corresponding data.
+Then a `DataParser` is created and handler like `OsmDatabaseHandler` and `OsmRoadHandler` are created and registered to the parser. The parser runs and parses all data-sets. Entities are forwarded to the handler which fill the database and the model with the corresponding data.
 
-The graph and database are now ready to go. If desired, according to the configuration, the graph is serialized to speedup future calls.
+The model and database are now ready to go. If desired, according to the configuration, the model is serialized to speedup future calls.
 
-Now the routing, name and nearest search server are initialized using `initializeRouting()`, `initializeNameSearch()` and `initializeNearestSearch()`. This includes initialization of algorithms and data-structures. In particular, it includes pre-computation for routing queries which may take a while depending on the graph size.
+Now the routing, name and nearest search server are initialized using `initializeRouting()`, `initializeNameSearch()` and `initializeNearestSearch()`. This includes initialization of algorithms and data-structures. In particular, it includes pre-computation for routing queries which may take a while depending on the model size.
 
 ## Start
 
@@ -149,6 +154,8 @@ The `OsmRoadHandler` collects only ways. Therefore, it uses a filter to only col
 The `DataParser` uses the class `GtfsParser` for parsing GTFS files. It parses data directly into GTFS entities and forwards them to the handler.
 
 The `GtfsRealisticTimeExpandedHandler` collects entities and constructs a *realistic time expanded graph* out of them.
+
+The `GtfsTimetableHandler` collects entities and fills a *timetable* transit model out of them.
 
 ## Server
 
