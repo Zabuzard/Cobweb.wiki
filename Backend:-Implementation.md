@@ -155,7 +155,7 @@ The `DataParser` uses the class `GtfsParser` for parsing GTFS files. It parses d
 
 The `GtfsRealisticTimeExpandedHandler` collects entities and constructs a *realistic time expanded graph* out of them.
 
-The `GtfsTimetableHandler` collects entities and fills a *timetable* transit model out of them.
+The `GtfsTimetableHandler` collects entities and fills a *timetable* transit model with them.
 
 ## Server
 
