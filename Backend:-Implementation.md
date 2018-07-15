@@ -135,7 +135,7 @@ When the server are started they create a new thread which listens on the config
 
 Shutting down the API is done using `Application#shutdown()`. It passes the shutdown request to all modules of the application. In particular, it calls `shutdown()` on both server.
 
-The `Main#main` method registers `Application#shutdown()` as shutdown-hook to the JVM. Thus, destroying the JVM (for example by passing [`Control-C`](https://en.wikipedia.org/wiki/Control-C)) will correctly trigger the `shutdown()` method.
+The `Application#initialize` method registers `Application#shutdown()` as shutdown-hook to the JVM. Thus, destroying the JVM (for example by passing [`Control-C`](https://en.wikipedia.org/wiki/Control-C)) will correctly trigger the `shutdown()` method.
 
 ## Parsing
 
