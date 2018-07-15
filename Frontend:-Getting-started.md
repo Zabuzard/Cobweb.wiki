@@ -16,9 +16,9 @@ For setting up the frontend the `config.js` file acts as entry point.
 It contains various global variables which must be configured properly. This includes the URL to the routing, name search and nearest search REST API, i.e. the backend. This could look like
 
 ```js
-var routeRequestServer = 'http://localhost:845/route';
-var nameSearchRequestServer = 'http://localhost:846/namesearch';
-var nearestSearchRequestServer = 'http://localhost:847/nearestsearch';
+var routeRequestServer = 'http://localhost:2845/route';
+var nameSearchRequestServer = 'http://localhost:2846/namesearch';
+var nearestSearchRequestServer = 'http://localhost:2847/nearestsearch';
 ```
 
 For displaying results on a map the frontend uses [Leaflet](https://leafletjs.com/) with map-data provided by [Mapbox](https://www.mapbox.com/). If desired a different map-data provider can be used (see [Leaflet#TileLayer](https://leafletjs.com/reference-1.3.0.html#tilelayer)). For Mapbox an API access-token is needed. This may look like:
