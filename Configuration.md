@@ -22,10 +22,10 @@ graphCacheInfo=res\\cache\\graph\\graphCache.info
 gtfsDirectory=res\\input\\gtfs
 osmDirectory=res\\input\\osm
 osmRoadFilter=res\\filter\\osm\\road.filter
-nearestSearchServerPort=847
-nameSearchServerPort=846
+nearestSearchServerPort=2847
+nameSearchServerPort=2846
 nameSearchServerMatchLimit=1000
-routingServerPort=845
+routingServerPort=2845
 ```
 
 # Structure
