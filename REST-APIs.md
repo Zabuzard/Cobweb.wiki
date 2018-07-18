@@ -55,7 +55,7 @@ A request consists of:
 * `depTime` - Departure time to start journeys at, in milliseconds since epoch
 * `modes` - Allowed transportation modes, an array consisting of at least one number of
   * `0` - Car
-  * `1` - Tram
+  * `1` - Tram (must be combined with at least one other mode)
   * `2` - Foot
   * `3` - Bike
 * `from` - Source node, as OSM ID
