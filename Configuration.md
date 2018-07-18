@@ -16,6 +16,7 @@ dbInfo=res\\cache\\db\\db.info
 initDbScript=res\\cache\\db\\scripts\\initDb.sql
 cleanDbScript=res\\cache\\db\\scripts\\cleanDb.sql
 routingModelMode=GRAPH_WITH_TIMETABLE
+roadToTransitTransferRange=300
 useGraphCache=true
 graphCache=res\\cache\\graph\\graphCache.ser
 graphCacheInfo=res\\cache\\graph\\graphCache.info
@@ -41,6 +42,7 @@ The file contains the following key-value pairs:
   * `routingModelMode` - The mode to use for the routing model, determines models and algorithms. One of the following:
     * `GRAPH_WITH_TIMETABLE` - Usage of a road graph together with a timetable for transit data. Using a graph-based algorithm for the road network and a timetable-based algorithm for the transit network.
     * `LINK_GRAPH` - Usage of a combined graph that links a road and transit graph together. Using a graph-based algorithm for the whole network at once.
+  * `roadToTransitTransferRange` - The maximal allowed range to transfer from a road node to a transit stop, in meters. This is used for access node computation. When requesting a route query from a road source to destination node, the computation will consider transit routes starting and ending at those access nodes.
   * `useGraphCache` - Boolean indicating whether the backend use serialization for its graph or not. This can greatly reduce initialization time.
   * `graphCache`- Path to the serialized graph, if used
   * `graphCacheInfo` - Path to the file which contains information about the contents of the graph cache, if used (see [[Info Format]])
