@@ -100,6 +100,8 @@ For answering routing requests the application offers the following algorithms:
       * `MultiModalModule` - A module which respects transportation mode restrictions when traveling along edges
   * **_connectionscan_**
     * `ConnectionScan` - Implementation of the Connection Scan algorithm for computing shortest paths on timetable data, see [arxiv.org/abs/1703.05997](https://arxiv.org/abs/1703.05997)
+  * **_hybridmodel_**
+    * `HybridRoadTimetable` - Algorithm that combines an algorithm for a road network with an algorithm for a transit timetable. Can for example be used with a `Dijkstra` instance together with `ConnectionScan`.
 
 For answering name search requests the application uses the [LexiSearch API](https://github.com/ZabuzaW/LexiSearch). The main involved classes are:
 * `QGramProvider` - Splits a word into n-grams, see [n-gram](https://en.wikipedia.org/wiki/N-gram)
