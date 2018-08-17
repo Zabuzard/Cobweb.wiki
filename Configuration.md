@@ -17,6 +17,8 @@ initDbScript=res\\cache\\db\\scripts\\initDb.sql
 cleanDbScript=res\\cache\\db\\scripts\\cleanDb.sql
 routingModelMode=GRAPH_WITH_TIMETABLE
 accessNodesMaximum=3
+abortTravelTime=7200
+amountOfLandmarks=20
 transferDelay=300
 footpathReachability=1000
 useGraphCache=true
@@ -45,6 +47,8 @@ The file contains the following key-value pairs:
     * `GRAPH_WITH_TIMETABLE` - Usage of a road graph together with a timetable for transit data. Using a graph-based algorithm for the road network and a timetable-based algorithm for the transit network.
     * `LINK_GRAPH` - Usage of a combined graph that links a road and transit graph together. Using a graph-based algorithm for the whole network at once.
   * `accessNodesMaximum` - The maximal allowed amount of access nodes to use when transferring from a road node to a transit stop. When requesting a route query from a road source to destination node, the computation will consider transit routes starting and ending at those access nodes.
+  * `abortTravelTime` - The travel time in seconds after which to abort shortest path computation.
+  * `amountOfLandmarks` - The amount of landmarks to use for the landmark heuristic.
   * `transferDelay` - The amount in seconds a transfer at the same transit stop takes.
   * `footpathReachability` - The range in meters stops should get connected by footpaths. Only used for `GRAPH_WITH_TIMETABLE` mode.
   * `useGraphCache` - Boolean indicating whether the backend use serialization for its graph or not. This can greatly reduce initialization time.
