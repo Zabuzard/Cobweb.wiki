@@ -39,11 +39,11 @@ If using large data-sets the `reduce` command should be used once. The `start` c
 Assuming `ant jar` was used (see [[Compiling]]) valid calls could look like
 
 ```batch
-java -Xmx10g -jar .\cobwebBackend-0.1-standalone.jar
-java -jar .\cobwebBackend-0.1-standalone.jar reduce
-java -jar .\cobwebBackend-0.1-standalone.jar clean
-java -jar .\cobwebBackend-0.1-standalone.jar reduce .\res\input\osm\freiburg-regbez-latest.osm
-java -jar .\cobwebBackend-0.1-standalone.jar benchmark .\res\input\osm\freiburg-regbez-latest.osm .\res\input\gtfs\VAGFR.zip
+java -Xmx10g -jar .\cobwebBackend-1.2-standalone.jar
+java -jar .\cobwebBackend-1.2-standalone.jar reduce
+java -jar .\cobwebBackend-1.2-standalone.jar clean
+java -jar .\cobwebBackend-1.2-standalone.jar reduce .\res\input\osm\freiburg-regbez-latest.osm
+java -jar .\cobwebBackend-1.2-standalone.jar benchmark .\res\input\osm\freiburg-regbez-latest.osm .\res\input\gtfs\VAGFR.zip
 ```
 
 After starting the backend will initialize several modules, including parsing relevant data files. This may take a while depending on the size of the data-sets. After that the server will be started and the REST-APIs are ready for use and accept clients.
